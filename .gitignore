@@ -1,0 +1,10 @@
+.DS_Store
+*.app/
+dist/
+*.zip
+*.iconset/
+SHA256SUMS.txt
+验证截图/
+验证记录.md
+*验证.md
+数据源核查.md

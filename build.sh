@@ -21,6 +21,7 @@ cp "$TASK_DIR/assets/AppIcon.icns" "$APPEX/Contents/Resources/AppIcon.icns"
 
 # 1. Build main floating app (RateFloat / 汇率浮窗)
 xcrun swiftc -O -parse-as-library -target arm64-apple-macosx14.0 \
+  "$TASK_DIR/Sources/RateTheme.swift" \
   "$TASK_DIR/Sources/Quote.swift" \
   "$TASK_DIR/Sources/WidgetShared.swift" \
   "$TASK_DIR/Sources/Converter.swift" \
@@ -43,8 +44,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleDisplayName</key><string>汇率浮窗</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.5.1</string>
-<key>CFBundleVersion</key><string>8</string>
+<key>CFBundleShortVersionString</key><string>1.6.0</string>
+<key>CFBundleVersion</key><string>9</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
@@ -84,8 +85,8 @@ cat > "$APPEX/Contents/Info.plist" <<'PLIST'
 <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 <key>CFBundleName</key><string>RateFloatWidget</string>
 <key>CFBundlePackageType</key><string>XPC!</string>
-<key>CFBundleShortVersionString</key><string>1.5.1</string>
-<key>CFBundleVersion</key><string>8</string>
+<key>CFBundleShortVersionString</key><string>1.6.0</string>
+<key>CFBundleVersion</key><string>9</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSExtension</key>
 <dict>

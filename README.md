@@ -13,17 +13,18 @@
   <img alt="Platform: macOS 14+ Apple Silicon" src="https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827.svg" />
   <img alt="Swift Native" src="https://img.shields.io/badge/Swift-100%25%20Native-F05138.svg" />
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-34D399.svg" />
-  <a href="https://github.com/YuChiHuaCheng/rate-float/releases/latest"><img alt="Download Release" src="https://img.shields.io/badge/Download-v1.5.1-0EA5E9.svg" /></a>
+  <a href="https://github.com/YuChiHuaCheng/rate-float/releases/latest"><img alt="Download Release" src="https://img.shields.io/badge/Download-v1.6.0-0EA5E9.svg" /></a>
 </p>
 
 ---
 
 ## 核心特性
 
-- **9 种常用基础币种一键切换**：支持 **美元 USD、港元 HKD、欧元 EUR、英镑 GBP、日元 JPY、澳元 AUD、加元 CAD、新加坡元 SGD、韩元 KRW** 兑人民币实时参考汇率；日元与韩元遵循国内惯例按「每 100 外币折合人民币」展示。
-- **浮窗内置双向汇率换算**：左侧输入外币即算人民币，右侧输入人民币反向算外币，实时行情刷新自动重算，支持一键复制换算结果。
-- **原生多周期 K 线走势图**：支持「当日（5 分钟 K 线）/ 近 3 日 / 一个月（日收盘价）」折线图，悬停曲线查看精确时间与汇率；只连接真实交易记录，不伪造休市填补。
-- **分币种独立的一次性目标提醒**：按币种独立设置「涨到或高于 / 跌到或低于」目标汇率（最多 4 位小数）；达标后浮窗变金色高亮并发送一次性 macOS 系统通知，刷新与重启均不重复骚扰。
+- **9 种常用基础币种一键切换与手动置顶**：单次批量请求实时同步 **美元 USD、港元 HKD、欧元 EUR、英镑 GBP、日元 JPY（百）、澳元 AUD、加元 CAD、新加坡元 SGD、韩元 KRW（百）** 全部 9 种行情；支持点击每行左侧图钉手动置顶常用币种，点击任意币种行零延迟切换主浮窗。
+- **双标签展开抽屉与三卡片概览**：紧凑态内置「目标提醒 / 行情走势 / 关注币种」三联概览卡片与置顶币种速切列表；展开抽屉支持在「汇率走势」与「全部币种（9）」之间一键切换。
+- **浮窗内置双向汇率换算（完整快捷键支持）**：左侧输入外币即算人民币，右侧输入人民币反向算外币，内置「粘贴 / 复制结果」快捷按钮与完整 `⌘C / ⌘V / ⌘X / ⌘A / ⌘Z` 编辑菜单支持，实时行情刷新自动重算。
+- **原生多周期 K 线走势图**：支持「当日（5 分钟 K 线）/ 近 3 日 / 一个月（日收盘价）」带渐变填充的原生 `Charts` 折线图、区间高低点统计与悬停精确读数；只连接真实交易记录，不伪造休市填补。
+- **分币种独立的一次性目标提醒**：按币种独立设置「涨到或高于 / 跌到或低于」目标汇率（最多 4 位小数）；暗色独立设置面板支持点击窗外自动收起并保留草稿；达标后浮窗与桌面小组件变金色高亮并发送一次性系统通知，重启不重复骚扰。
 - **原生 macOS WidgetKit 桌面小组件**：
   - **实时汇率（小号）**：跟随浮窗当前关注币种，紧凑展示实时牌价、涨跌幅/涨跌额、行情时间与达标金色状态。
   - **汇率变动走势（中号 / 大号）**：原生 `Charts` 折线图与渐变填充展示区间走势、最高/最低点与涨跌幅度（中号近 3 日，大号同时展示近 3 日 + 近 1 月双图）。
@@ -34,7 +35,7 @@
 
 ## 下载与使用
 
-前往 [GitHub Releases](https://github.com/YuChiHuaCheng/rate-float/releases) 下载 `RateFloat-v1.5.1-macOS-arm64.zip` 解压得到 **`汇率浮窗.app`**，建议拖入「应用程序（`/Applications`）」后双击打开。
+前往 [GitHub Releases](https://github.com/YuChiHuaCheng/rate-float/releases) 下载 `RateFloat-v1.6.0-macOS-arm64.zip` 解压得到 **`汇率浮窗.app`**，建议拖入「应用程序（`/Applications`）」后双击打开。
 
 > **签名提示**：本应用采用本地临时签名（Ad-hoc），未经 Apple 开发者公证。首次打开若提示无法验证开发者，请在「系统设置 → 隐私与安全性」中点击「仍要打开」，或执行 `xattr -dr com.apple.quarantine /Applications/汇率浮窗.app`。
 
@@ -86,6 +87,7 @@ rate-float/
 ├── scripts/
 │   └── generate_icon.swift              # CoreGraphics 图标生成脚本
 ├── Sources/
+│   ├── RateTheme.swift                  # 统一暗色视觉 Token（画布/卡片/边框/语义色）
 │   ├── Quote.swift                      # 9 种基础币种定义、新浪实时/批量取数与强校验
 │   ├── Converter.swift                  # 双向金额解析、正反向精确换算与复制状态
 │   ├── History.swift                    # 新浪 5m/日 K 线解析、北京时间过滤与 TrendStats

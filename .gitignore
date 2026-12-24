@@ -2,6 +2,7 @@
 *.app/
 dist/
 *.zip
+*.dmg
 *.iconset/
 SHA256SUMS.txt
 验证截图/
